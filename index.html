@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本時間からDiscord用の日時タグを作成。海外での表示やカウントダウンを確認して、告知用のタグをコピーできます。">
+  <title>TokiTag | Discordの日時タグを作成</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="tokitag.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#4059ec" d="M1 17Q1 1 19 1h2q18 0 18 17t-18 17h-5L6 39l1-8q-6-4-6-14"/><path fill="none" d="M12 12h16m-8 0v8l5 4" stroke="white" stroke-width="3.3" stroke-linecap="round"/></svg>
+        TokiTag
+      </div>
+      <button id="help" class="flat"><span class="question">?</span>使い方</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Discordの日時タグを作成</h1>
+    <p class="intro">日本時間を入力すると、相手の現地時間で表示されるタグを作れます。</p>
+    <noscript>日時を変換するにはJavaScriptを有効にしてください。</noscript>
+    <div class="panels">
+      <section class="panel input">
+        <div class="row">
+          <h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>日時を指定</h2>
+          <span class="zone">日本時間（JST）</span>
+        </div>
+        <div class="fields">
+          <label>日付<input id="date" type="date" min="1970-01-01" max="2100-12-31" required></label>
+          <label>時刻<input id="time" type="time" step="1" required></label>
+        </div>
+        <div class="quick">
+          <button data-add="900">15分後</button><button data-add="3600">1時間後</button>
+          <button data-day="0">今日 21時</button><button data-day="1">明日 21時</button>
+        </div>
+        <p id="invalid" role="alert"></p>
+        <button class="flat import" id="import">タグ・Unix秒から読み込む <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="panel preview">
+        <div class="row">
+          <h2>告知の表示例</h2>
+          <label class="location"><span class="sr">プレビューの都市</span>
+            <select id="city">
+              <option value="Asia/Tokyo">東京</option>
+              <option value="Asia/Taipei">台北</option>
+              <option value="Asia/Bangkok">バンコク</option>
+              <option value="Australia/Sydney">シドニー</option>
+              <option value="Europe/London">ロンドン</option>
+              <option value="Europe/Paris">パリ</option>
+              <option value="America/New_York">ニューヨーク</option>
+              <option value="America/Los_Angeles">ロサンゼルス</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </label>
+        </div>
+        <p class="result"><span id="full">—</span> <span id="relative"></span></p>
+        <code id="combined"></code>
+        <button id="copyAll"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>日時と相対時間をコピー</button>
+      </section>
+    </div>
+    <section class="styles">
+      <div class="row"><h2>形式別にコピー</h2><span id="viewZone" class="zone"></span></div>
+      <div class="list" id="list"></div>
+      <p class="note">表示例は目安です。Discordでは相手の言語設定や閲覧時刻によって表記が変わります。</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>TokiTag</span>非公式ツール · 変換はすべて端末内で完結します</footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">タグの使い方</h2>
+    <ol>
+      <li>イベントの開始日時を日本時間で指定します。</li>
+      <li>都市を切り替えると現地の表示を確認できます。コピーするタグはどの都市でも同じです。</li>
+      <li>コピーしたタグをDiscordのメッセージにそのまま貼り付けて送信します。コードブロックには入れません。</li>
+    </ol>
+    <form method="dialog"><button class="primary">閉じる</button></form>
+  </dialog>
+  <dialog id="reader" aria-labelledby="read-title">
+    <h2 id="read-title">日時を読み込む</h2>
+    <form id="parse">
+      <label>Discordの日時タグまたはUnix秒<input id="raw" type="text" maxlength="100" autocomplete="off" placeholder="&lt;t:1798729200:F&gt;" autofocus required></label>
+      <p id="parseError" role="alert"></p>
+      <div class="actions"><button type="button" class="flat" id="cancel">キャンセル</button><button class="primary">反映する</button></div>
+    </form>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <h2 id="manual-title">選択したタグをコピーしてください</h2>
+    <input readonly aria-label="コピー用のタグ" id="selection">
+    <form method="dialog"><button class="primary">閉じる</button></form>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>
