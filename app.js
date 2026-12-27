@@ -5,7 +5,7 @@ const fields = [get('date'), get('time')];
 const now = () => Math.floor(Date.now() / 1000);
 const names = {
   F: '曜日つき日時', f: '年月日と時刻', s: '短い日時', S: '秒つき日時',
-  D: '年月日', d: '短い日付', t: '時刻', T: '秒つき時刻', R: '相対時間'
+  D: '年月日', d: '短い日付', t: '時刻', T: '秒つき時刻', R: '残り時間・経過時間'
 };
 let eventTime;
 let resetStatus;
