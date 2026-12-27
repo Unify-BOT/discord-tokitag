@@ -26,13 +26,13 @@
     </div>
   </header>
   <main class="wrap">
-    <h1>Discordの日時タグを作成</h1>
-    <p class="intro">日本時間を入力すると、相手の現地時間で表示されるタグを作れます。</p>
+    <h1>Discordの日付・時刻を変換</h1>
+    <p class="intro">日本時間を入力し、Discordに貼り付けるだけ。海外の人にも、各自の現地時間で予定が伝わります。</p>
     <noscript>日時を変換するにはJavaScriptを有効にしてください。</noscript>
     <div class="panels">
       <section class="panel input">
         <div class="row">
-          <h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>日時を指定</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>① 日本時間を入力</h2>
           <span class="zone">日本時間（JST）</span>
         </div>
         <div class="fields">
@@ -44,11 +44,11 @@
           <button data-day="0">今日 21時</button><button data-day="1">明日 21時</button>
         </div>
         <p id="invalid" role="alert"></p>
-        <button class="flat import" id="import">タグ・Unix秒から読み込む <span aria-hidden="true">→</span></button>
+        <button class="flat import" id="import">すでにある日時タグを読み込む <span aria-hidden="true">→</span></button>
       </section>
       <section class="panel preview">
         <div class="row">
-          <h2>告知の表示例</h2>
+          <h2>② 表示を確認</h2>
           <label class="location"><span class="sr">プレビューの都市</span>
             <select id="city">
               <option value="Asia/Tokyo">東京</option>
@@ -65,18 +65,19 @@
         </div>
         <p class="result"><span id="full">—</span> <span id="relative"></span></p>
         <code id="combined"></code>
-        <button id="copyAll"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>日時と相対時間をコピー</button>
+        <button id="copyAll"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>③ 日時と残り時間をコピー</button>
       </section>
     </div>
     <section class="styles">
-      <div class="row"><h2>形式別にコピー</h2><span id="viewZone" class="zone"></span></div>
+      <div class="row"><h2>表示形式を選んでコピー</h2><span id="viewZone" class="zone"></span></div>
       <div class="list" id="list"></div>
-      <p class="note">表示例は目安です。Discordでは相手の言語設定や閲覧時刻によって表記が変わります。</p>
+      <p class="note">コピーした文字列はDiscordのメッセージ欄にそのまま貼り付けて送信します。表示例は目安で、実際の表記は読む人の言語設定などによって変わります。</p>
     </section>
   </main>
-  <footer class="wrap"><span>TokiTag</span>非公式ツール · 変換はすべて端末内で完結します</footer>
+  <footer class="wrap"><span>TokiTag</span>非公式ツール · 変換は端末内で完結 · <a href="https://github.com/Unify-BOT/discord-tokitag#readme">詳しい使い方</a></footer>
   <dialog id="guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">タグの使い方</h2>
+    <h2 id="guide-title">日時タグとは？</h2>
+    <p>世界中の人へ同じ予定を現地時間で伝える、Discordの機能です。Botは不要です。</p>
     <ol>
       <li>イベントの開始日時を日本時間で指定します。</li>
       <li>都市を切り替えると現地の表示を確認できます。コピーするタグはどの都市でも同じです。</li>
@@ -87,7 +88,7 @@
   <dialog id="reader" aria-labelledby="read-title">
     <h2 id="read-title">日時を読み込む</h2>
     <form id="parse">
-      <label>Discordの日時タグまたはUnix秒<input id="raw" type="text" maxlength="100" autocomplete="off" placeholder="&lt;t:1798729200:F&gt;" autofocus required></label>
+      <label>Discordの日時タグ、またはUnix秒（1970年からの経過秒数）<input id="raw" type="text" maxlength="100" autocomplete="off" placeholder="&lt;t:1798729200:F&gt;" autofocus required></label>
       <p id="parseError" role="alert"></p>
       <div class="actions"><button type="button" class="flat" id="cancel">キャンセル</button><button class="primary">反映する</button></div>
     </form>
